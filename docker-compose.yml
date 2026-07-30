@@ -1,0 +1,21 @@
+# What this application needs, stated once.
+#
+# This file says what the app wants, not how to get it: the site itself, a
+# PostgreSQL database to keep orders in, and a Redis cache in front of them.
+#
+# SlideOps reads it and does the rest. PostgreSQL and Redis are installed on the
+# server as managed Capabilities, the database and the account the site uses are
+# created with a generated password, and the site is deployed with the connection
+# strings already in its environment. Nothing is copied by hand.
+
+services:
+  web:
+    build: .
+    ports:
+      - "8099:80"
+
+  db:
+    image: postgres:16
+
+  cache:
+    image: redis:7
